@@ -106,15 +106,15 @@ Phụ thuộc: health đủ bốn sequence → ngưỡng thống nhất → flag
 
 ## 7. Ghi nhận T1 · Ba nhân chứng, frame 0, sequence 01
 
-**Chưa thực hiện quan sát.** Mục này phải được P1 cập nhật từ CVAT trước mốc phút 15; đây chưa phải bằng chứng hoàn thành T1.
+**Đã quan sát task 92, job 167, frame 0.** Point cloud có điểm nằm trong các cuboid; ở cả `cam01`, `cam03` và `cam05`, đường viền hình chiếu cuboid chồng lên các hộp 2D màu tương ứng, không thấy độ dời rõ ở frame này. Ảnh gói thực hành là hình mô phỏng nền trời/đường với hộp màu, không phải ảnh xe chân thực; vì vậy đối chiếu hình chiếu với hộp 2D và điểm LiDAR, không nhận dạng xe bằng chi tiết ảnh.
 
-- Xe đỗ / track ID: chưa xác định từ dữ liệu.
-- Xe chạy / track ID: chưa xác định từ dữ liệu.
-- `cam01`: chưa quan sát mức khớp giữa điểm LiDAR, cuboid và ảnh.
-- `cam03`: chưa quan sát mức khớp giữa điểm LiDAR, cuboid và ảnh.
-- `cam05`: chưa quan sát mức khớp giữa điểm LiDAR, cuboid và ảnh.
-- Nhân chứng đang bất đồng và căn cứ: chưa có kết luận.
-- Người tổng hợp: P1; các thành viên cùng đối chiếu trên máy giữ sequence 01.
+- Xe đỗ đại diện: track `1`; vị trí nhãn chỉ dịch chuyển khoảng `0,03 m` từ frame 0 đến 19.
+- Xe chạy đại diện: track `7`; vị trí nhãn dịch chuyển khoảng `24,82 m` từ frame 0 đến 19.
+- `cam01`: viền hình chiếu chồng lên hộp 2D; không thấy lệch rõ ở frame 0.
+- `cam03`: viền hình chiếu chồng lên hộp 2D; không thấy lệch rõ ở frame 0.
+- `cam05`: viền hình chiếu chồng lên hộp 2D; không thấy lệch rõ ở frame 0.
+- Kết luận T1: ba nhân chứng **khớp ở frame 0 trong quan sát ban đầu**; cần dùng số liệu T2/T3 và các frame sau để kết luận cho cả sequence.
+- Người ghi nhận: P1; task tạo từ dữ liệu `sequence_01`.
 
 ## 8. Báo cáo cá nhân và trình bày
 
