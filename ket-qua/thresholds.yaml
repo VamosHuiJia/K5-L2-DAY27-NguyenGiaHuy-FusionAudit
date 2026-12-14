@@ -1,0 +1,13 @@
+# Ngưỡng nhóm · Day 27. Lý do lấy từ health sequence_01..04 và phép đo theo frame.
+calib_deg: 0.5          # tiêu chí lô cố định; ≈ 8.7 px tại fx=1000 px
+calib_min_frames: 3     # lý do: seq01 cam03 vượt 8.7 px liên tục từ frame 8–19 (12 frame); 3 frame bỏ qua lệch thoáng qua
+moving_px: 6.0          # lý do: moving-static median đạt 6.1 px ở seq03 cam05; median cao nhất ở 11 so sánh còn lại là 1.4 px
+moving_speed_ms: 1.0    # lý do: 25 track chậm có speed_ms tối đa 0.75; 16 track chạy có speed_ms thấp nhất 6.77
+size_cv: 0.05           # lý do: 38/41 track có size_cv=0; 40/41 <=0.021; seq01 track 3 là 0.111, vượt mức 2*0.05
+yaw_jump_deg: 120       # lý do: 40/41 track có max_yaw_jump_deg=0; seq03 track 2 có cú nhảy 180 độ
+v_max_car_ms: 50        # lý do: speed_ms trung vị cao nhất là 13.36; 50 bắt bước nhảy tức thời lớn mà không gắn cờ xe chạy bình thường
+no_support_frames: 3    # lý do: 600 track-frame ở seq01–03 đều có >=10 điểm; seq04 có 8 frame thiếu điểm thành một đoạn liên tục
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
