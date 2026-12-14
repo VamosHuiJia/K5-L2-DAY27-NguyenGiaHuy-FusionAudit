@@ -10,10 +10,10 @@
 | implied_speed | sequence_03 | 2 | 2 | 2 | 0 | 2/2 | track 4 & track 6 f11–12 (84 m/s): xác nhận hoán đổi ID |
 | no_support | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | track 90 f4–11 (< 10 pts): box ma không có cụm điểm LiDAR hỗ trợ |
 
-Sequence sạch (nếu có) và ngưỡng đã chỉnh vì nó: `sequence_02` có 0 cờ. Cả 8/8 cờ trên `sequence_01, 03, 04` đều đúng (precision tổng 8/8), không có tín hiệu giả nên giữ nguyên ngưỡng đã chọn trong `thresholds.yaml` để khóa `lock-d27`.
+Sequence không có cờ: `sequence_02` có 0 cờ. Bảng health của 10 track cho thấy `size_cv=0` ở 10/10, `max_yaw_jump_deg=0` ở 10/10, `median_residual_px` từ 1.4 đến 4.6 px, `l_mean` từ 4.21 đến 4.63 m và `speed_ms` cao nhất 13.06 m/s. Các số này không gợi ý ngưỡng quá lỏng hoặc bất thường bị bỏ sót trong các chỉ số health; chưa mở ảnh sequence này. Cả 8/8 cờ trên `sequence_01, 03, 04` đều đúng (precision tổng 8/8), không có tín hiệu giả; giữ nguyên ngưỡng trong `thresholds.yaml` để khóa `lock-d27`.
 
 Phân biệt đồng bộ và calibration:
 - **Lệch đồng bộ (`sequence_03`, `cam05`, frame 0–9)**: xe đỗ track 1 (và nhóm đỗ) lệch trung vị `1.9 px` (track 1 riêng `4.0 px`), xe chạy track 10 lệch `79.8 px` (trung vị nhóm chạy `12.5 px`) → chỉ xe chạy lệch, tăng theo tốc độ.
 - **Lệch calibration (`sequence_01`, `cam03`, frame 8–19)**: xe đỗ track 2 lệch `16.2 px` (trung vị nhóm đỗ `18.7 px`), xe chạy track 7 lệch `21.7 px` (trung vị nhóm chạy `20.5 px`) → cả xe đỗ và xe chạy lệch gần như nhau (~19 px ≈ 1.1°).
 
-Nhánh C: recall = … / … (mẫu số = số lỗi nhóm đã xác nhận; đây là ước lượng).
+Nhánh thực hiện: A; không tính recall mở rộng của nhánh C.
