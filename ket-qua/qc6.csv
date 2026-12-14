@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,"Sua kich thuoc cuboid track 3 frame 10-19; chay lai size_drift khong con co"
+sequence_01,cam03,8,khong,1,0,SNS,Rework,"Calibrate lai cam03 cho frame 8-19; chay lai calib_step khong con co (duoi 0.5 deg); mo lai 1 anh cam03 kiem tra"
+sequence_01,cam05,,khong,1,0,LBL,Rework,"Sua kich thuoc cuboid track 3 frame 10-19; chay lai size_drift; mo 1 anh cam05 truoc khi Release"
+sequence_02,cam01,,khong,0,0,PRC,Hold,"Cuboid track 7 va 9 chong nhau 1-71% frame 0-17; them luat kiem chong lan, kiem lai 2 track roi moi Release"
+sequence_02,cam03,,khong,0,0,PRC,Hold,"Cuboid track 7 va 9 chong nhau 1-71% frame 0-17; them luat kiem chong lan, kiem lai 2 track roi moi Release"
+sequence_02,cam05,,khong,0,0,PRC,Hold,"Cuboid track 7 va 9 chong nhau 1-71% frame 0-17; them luat kiem chong lan, kiem lai 2 track roi moi Release"
+sequence_03,cam01,,khong,3,0,LBL,Rework,"Sua huong track 2 frame 6-9 va ID track 4/6 tu frame 12; chay lai yaw_flip va implied_speed khong con co"
+sequence_03,cam03,,khong,3,0,LBL,Rework,"Sua huong track 2 frame 6-9 va ID track 4/6 tu frame 12; chay lai bo kiem tra; mo 1 anh cam03 truoc khi Release"
+sequence_03,cam05,,co,3,0,SNS,Rework,"Dong bo lai timestamp anh cam05 voi LiDAR cho frame 0-9, kiem them frame 10-19; chay lai moving_only khong con co; sua ID track 4/6 tu frame 12"
+sequence_04,cam01,,khong,2,0,LBL,Rework,"Sua chieu dai track 5 frame 0-19 va xoa cuboid track 90 frame 4-11; chay lai size_plausible va no_support khong con co"
+sequence_04,cam03,,khong,0,0,,Release,
+sequence_04,cam05,,khong,2,0,LBL,Rework,"Sua chieu dai track 5 frame 0-19 va xoa cuboid track 90 frame 4-11; chay lai bo kiem tra; mo 1 anh cam05 truoc khi Release"
+sequence_05,cam01,12,khong,3,0,SNS,Rework,"Calibrate lai cam01 cho frame 12-19 va sua ID track 3/8 (frame 14-15); chay lai calib_step va implied_speed khong con co"
+sequence_05,cam03,,khong,0,0,LBL,Hold,"Anh frame 10 khop; sua ID track 3/8 (frame 14-15) va chay lai implied_speed khong con co thi Release"
+sequence_05,cam05,,khong,0,0,LBL,Hold,"Anh frame 10 khop; sua ID track 3/8 (frame 14-15) va chay lai implied_speed khong con co thi Release"
