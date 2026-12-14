@@ -4,3 +4,7 @@ sequence_03,5,10,cam05,P3,"moving_only cam05 f0-9: kiem tra xe chay so voi xe do
 sequence_03,6,2,cam01,P3,"yaw_flip track 2 f6-9: xac nhan lat huong","Tu frame 5 sang frame 6 mui ten huong cua track 2 lat 180 do va giu nguyen huong lat tu frame 6 den 9"
 sequence_03,11,4,cam01,P3,"implied_speed track 4 f11-12 (84 m/s): kiem tra ID swap","Xac nhan track 4 va track 6 bi hoan doi ID giua frame 11 va 12"
 sequence_03,12,6,cam01,P3,"implied_speed track 6 f11-12 (84 m/s): xac nhan cap ID swap","Xac nhan track 6 bi hoan doi ID voi track 4 tai frame 11-12"
+sequence_01,8,2,cam03,P1,"calib_step cam03 f8-19 (1.10 deg): kiem tra lech hinh chieu tren cam03","Xac nhan cuboid tren cam03 lech ~19 px tu frame 8-19 o ca xe do (18.7 px) va xe chay (20.5 px), loi calibration (SNS)"
+sequence_01,10,3,cam01,P1,"size_drift track 3 f10-19 (25% vs first frames): kiem tra bien dang kich thuoc","Xac nhan cuboid track 3 doi kich thuoc bat thuong 25% so voi cac frame dau tu frame 10-19 (loi LBL)"
+sequence_04,0,5,cam01,P4,"size_plausible track 5 f0-19 (l=9.50 m): kiem tra kich thuoc ngoai nguong","Xac nhan cuboid track 5 dai 9.50 m vuot nguong lop Car (3.0-6.0 m) tu frame 0-19 (loi LBL)"
+sequence_04,4,90,cam01,P2,"no_support track 90 f4-11 (< 10 pts): kiem tra box ma khong co diem LiDAR","Xac nhan cuboid track 90 khong co cum diem LiDAR ho tro trong frame 4-11 (box ma, loi LBL/MDL)"
