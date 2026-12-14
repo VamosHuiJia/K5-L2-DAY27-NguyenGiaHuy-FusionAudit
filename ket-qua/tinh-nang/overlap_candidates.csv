@@ -1,0 +1,4 @@
+﻿priority,sequence,track_a,track_b,frame_from,frame_to,frames,peak_frame,peak_overlap_percent,min_overlap_percent,status
+1,sequence_04,8,10,0,19,20,8,97.6868,44.3176,candidate_not_visually_confirmed
+2,sequence_02,7,9,0,14,15,0,71.3217,13.1083,candidate_not_visually_confirmed
+3,sequence_01,8,10,13,19,7,19,54.0457,16.9424,candidate_not_visually_confirmed

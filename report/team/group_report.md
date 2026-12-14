@@ -43,3 +43,6 @@ P2 chạy bộ kiểm tra một lần sau tag `lock-d27`, dùng ngưỡng đã k
 - P3 giữ `audit_log.csv` và `check_report.md`, tổng hợp precision và quỹ lượt kiểm ảnh.
 - P4 lập `qc6.csv` và `decision.md`, gắn nguyên nhân gốc với điều kiện Rework/Hold/Release.
 - Nhóm thực hiện nhánh A. Báo cáo cá nhân của từng thành viên là phần riêng trong `report/team/`.
+- Bonus Xưởng tính năng CVAT: `ket-qua/cvat_features.md` có ba thẻ đề xuất và hướng dẫn chạy `ket-qua/tinh-nang/overlap_review.py`. Tính năng ghép kiểm giao footprint BEV với hàng đợi frame cần duyệt, chỉ đọc sequence 01–04.
+- Bản demo mở trực tiếp: `ket-qua/tinh-nang/overlap_report.html`, kèm `overlap_summary.csv`, `overlap_candidates.csv` và `overlap_frames.csv`; chỉ chứa số liệu tổng hợp để người xem không cần giải nén dữ liệu thực hành.
+- Kết quả bonus: bộ luật cũ có 0 cờ chồng lấn; công cụ tạo 3 đoạn ứng viên (seq01 tracks 8/10, seq02 tracks 7/9, seq04 tracks 8/10). Công cụ gom 42 cặp-frame qua ngưỡng thành 3 frame gợi ý ban đầu, chưa tính precision hoặc số lượt ảnh thực tế tiết kiệm. Slide 6 trong `ket-qua/present.pdf` phục vụ demo tối đa 2 phút.

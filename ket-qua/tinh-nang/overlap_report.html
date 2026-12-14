@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FusionAudit - Chồng lấn và hàng đợi kiểm tra</title>
+<style>
+    :root {
+        color-scheme: light;
+        --ink: #142e40;
+        --muted: #526c7a;
+        --teal: #087f76;
+        --orange: #af581d;
+        --line: #d5e1e7
+    }
+
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        background: #f3f7f8;
+        color: var(--ink);
+        font: 16px/1.6 system-ui, Arial, sans-serif
+    }
+
+    main {
+        max-width: 1190px;
+        margin: auto;
+        padding: 36px 28px
+    }
+
+    h1 {
+        font-size: 34px;
+        line-height: 1.2;
+        margin: 8px 0 14px
+    }
+
+    h2 {
+        font-size: 23px;
+        margin: 32px 0 12px
+    }
+
+    p {
+        margin: 8px 0
+    }
+
+    .kicker {
+        color: var(--teal);
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: .08em
+    }
+
+    .sub,
+    .muted {
+        color: var(--muted)
+    }
+
+    .metrics {
+        display: flex;
+        gap: 44px;
+        flex-wrap: wrap;
+        border-block: 1px solid var(--line);
+        padding: 18px 0;
+        margin: 25px 0
+    }
+
+    .metrics strong {
+        display: block;
+        color: var(--teal);
+        font-size: 35px;
+        line-height: 1.2
+    }
+
+    .notice {
+        padding: 12px 16px;
+        border-left: 4px solid var(--orange);
+        background: #fff3e7
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff
+    }
+
+    th,
+    td {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 1px solid var(--line)
+    }
+
+    th {
+        font-size: 14px;
+        color: var(--muted)
+    }
+
+    .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums
+    }
+
+    .scroll {
+        overflow: auto
+    }
+
+    select,
+    button {
+        font: inherit;
+        padding: 7px 12px;
+        border: 1px solid #93acb8;
+        background: white;
+        border-radius: 4px;
+        color: var(--ink)
+    }
+
+    button {
+        cursor: pointer
+    }
+
+    button:hover,
+    button:focus-visible {
+        background: #e1f4ef;
+        outline: 2px solid var(--teal)
+    }
+
+    .tools {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 12px 0
+    }
+
+    .selected {
+        background: #e7f4f1
+    }
+
+    #detail {
+        border: 1px solid var(--line);
+        background: white;
+        padding: 22px;
+        margin-top: 18px
+    }
+
+    svg {
+        width: 100%;
+        height: auto;
+        display: block
+    }
+
+    .chart-label {
+        font: 13px Arial;
+        fill: #526c7a
+    }
+
+    .small {
+        font-size: 14px
+    }
+
+    .tag {
+        color: var(--orange);
+        font-weight: 600
+    }
+
+    footer {
+        margin-top: 36px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+        font-size: 13px;
+        color: var(--muted)
+    }
+
+    code {
+        background: #e7edf1;
+        padding: 2px 5px
+    }
+
+    a {
+        color: var(--teal)
+    }
+</style>
+<main>
+    <div class="kicker">NGUYENGIAHUY / DAY 27 / BONUS</div>
+    <h1>Chồng lấn cuboid và frame nên kiểm trước</h1>
+    <p class="sub">Ghép kiểm tra vật lý với hàng đợi ưu tiên. Chỉ phân tích số liệu thực hành sequence 01-04.</p>
+    <div class="metrics" id="metrics"></div>
+    <h2>Trước / sau trên dữ liệu nhóm</h2>
+    <p class="small muted">Trước: đếm cờ chồng lấn trong flags_01..04.csv. Sau: nhóm cặp-frame thành đoạn liên tục và
+        chọn frame có tỷ lệ chồng lớn nhất. Chưa đo thời gian hay precision CVAT.</p>
+    <p class="small">Tải số liệu CSV: <a href="overlap_summary.csv" download>Tổng hợp 4 sequence</a> · <a
+            href="overlap_candidates.csv" download>Hàng đợi ứng viên</a> · <a href="overlap_frames.csv" download>Tỷ lệ
+            theo frame</a>. Đơn vị tỷ lệ trong CSV: %.</p>
+    <div class="scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Sequence</th>
+                    <th class="num">Cờ cũ</th>
+                    <th class="num">Cờ chồng lấn cũ</th>
+                    <th class="num">Cặp-frame qua ngưỡng*</th>
+                    <th class="num">Đoạn cần kiểm</th>
+                </tr>
+            </thead>
+            <tbody id="summary"></tbody>
+        </table>
+    </div>
+    <p class="small muted" id="params"></p>
+    <h2>Hàng đợi theo mức chồng lấn cực đại</h2>
+    <div class="tools"><label for="seq">Sequence</label><select id="seq">
+            <option value="all">Tất cả</option>
+        </select><span class="muted small">Chọn một đoạn để xem biểu đồ và frame gợi ý.</span></div>
+    <div class="scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ưu tiên</th>
+                    <th>Sequence</th>
+                    <th>Cặp track</th>
+                    <th>Đoạn frame</th>
+                    <th class="num">Chồng lấn lớn nhất</th>
+                    <th>Kiểm số liệu</th>
+                </tr>
+            </thead>
+            <tbody id="queue"></tbody>
+        </table>
+    </div>
+    <section id="detail" aria-live="polite"></section>
+    <h2>Cách dùng trong CVAT</h2>
+    <p>Chép sequence, cặp track và frame gợi ý vào task CVAT tương ứng. Đối chiếu nhãn 3D, điểm LiDAR và camera phù hợp
+        trước khi kết luận.</p>
+    <p>Mở ảnh camera để xác nhận phải ghi lượt thật vào <code>ket-qua/audit_log.csv</code>. Trang này chỉ hiển thị phần
+        trăm và số frame nên không phát sinh lượt ảnh.</p>
+    <footer>Nguồn: labels.json của sequence 01-04 và flags_01..04.csv trên máy chạy. Không tải mạng, không nhúng ảnh,
+        point cloud hay tọa độ nhãn. Công cụ không sửa dữ liệu hoặc flags_holdout.csv.</footer>
+    <script id="data"
+        type="application/json">{"parameters": {"min_overlap": 0.1, "min_frames": 3, "metric": "intersection / smaller BEV footprint area"}, "sequences": [{"sequence": "sequence_01", "frames": 20, "pair_frame_comparisons": 900, "old_flags": 2, "old_overlap_flags": 0, "positive_overlap_pair_frames": 9, "qualified_pair_frames": 7, "persistent_pair_frames": 7, "candidate_segments": 1, "positive_pairs": [{"tracks": [8, 10], "frames": 9, "frame_from": 11, "frame_to": 19, "min_ratio": 0.038699, "max_ratio": 0.540457}], "queue": [{"sequence": "sequence_01", "tracks": [8, 10], "frame_from": 13, "frame_to": 19, "frames": 7, "peak_frame": 19, "peak_ratio": 0.540457, "min_ratio": 0.169424, "series": [{"frame": 13, "ratio": 0.169424}, {"frame": 14, "ratio": 0.226801}, {"frame": 15, "ratio": 0.276807}, {"frame": 16, "ratio": 0.34158}, {"frame": 17, "ratio": 0.400359}, {"frame": 18, "ratio": 0.476431}, {"frame": 19, "ratio": 0.540457}], "status": "candidate_not_visually_confirmed"}]}, {"sequence": "sequence_02", "frames": 20, "pair_frame_comparisons": 900, "old_flags": 0, "old_overlap_flags": 0, "positive_overlap_pair_frames": 18, "qualified_pair_frames": 15, "persistent_pair_frames": 15, "candidate_segments": 1, "positive_pairs": [{"tracks": [7, 9], "frames": 18, "frame_from": 0, "frame_to": 17, "min_ratio": 0.010415, "max_ratio": 0.713217}], "queue": [{"sequence": "sequence_02", "tracks": [7, 9], "frame_from": 0, "frame_to": 14, "frames": 15, "peak_frame": 0, "peak_ratio": 0.713217, "min_ratio": 0.131083, "series": [{"frame": 0, "ratio": 0.713217}, {"frame": 1, "ratio": 0.64457}, {"frame": 2, "ratio": 0.61558}, {"frame": 3, "ratio": 0.579697}, {"frame": 4, "ratio": 0.539683}, {"frame": 5, "ratio": 0.506564}, {"frame": 6, "ratio": 0.462428}, {"frame": 7, "ratio": 0.399175}, {"frame": 8, "ratio": 0.366876}, {"frame": 9, "ratio": 0.331766}, {"frame": 10, "ratio": 0.293755}, {"frame": 11, "ratio": 0.270978}, {"frame": 12, "ratio": 0.225087}, {"frame": 13, "ratio": 0.171193}, {"frame": 14, "ratio": 0.131083}], "status": "candidate_not_visually_confirmed"}]}, {"sequence": "sequence_03", "frames": 20, "pair_frame_comparisons": 900, "old_flags": 4, "old_overlap_flags": 0, "positive_overlap_pair_frames": 0, "qualified_pair_frames": 0, "persistent_pair_frames": 0, "candidate_segments": 0, "positive_pairs": [], "queue": []}, {"sequence": "sequence_04", "frames": 20, "pair_frame_comparisons": 980, "old_flags": 2, "old_overlap_flags": 0, "positive_overlap_pair_frames": 20, "qualified_pair_frames": 20, "persistent_pair_frames": 20, "candidate_segments": 1, "positive_pairs": [{"tracks": [8, 10], "frames": 20, "frame_from": 0, "frame_to": 19, "min_ratio": 0.443176, "max_ratio": 0.976868}], "queue": [{"sequence": "sequence_04", "tracks": [8, 10], "frame_from": 0, "frame_to": 19, "frames": 20, "peak_frame": 8, "peak_ratio": 0.976868, "min_ratio": 0.443176, "series": [{"frame": 0, "ratio": 0.58815}, {"frame": 1, "ratio": 0.598795}, {"frame": 2, "ratio": 0.695906}, {"frame": 3, "ratio": 0.723925}, {"frame": 4, "ratio": 0.734759}, {"frame": 5, "ratio": 0.820925}, {"frame": 6, "ratio": 0.873727}, {"frame": 7, "ratio": 0.932715}, {"frame": 8, "ratio": 0.976868}, {"frame": 9, "ratio": 0.94546}, {"frame": 10, "ratio": 0.902213}, {"frame": 11, "ratio": 0.857174}, {"frame": 12, "ratio": 0.794576}, {"frame": 13, "ratio": 0.730481}, {"frame": 14, "ratio": 0.676661}, {"frame": 15, "ratio": 0.620576}, {"frame": 16, "ratio": 0.575298}, {"frame": 17, "ratio": 0.553284}, {"frame": 18, "ratio": 0.489919}, {"frame": 19, "ratio": 0.443176}], "status": "candidate_not_visually_confirmed"}]}], "queue": [{"sequence": "sequence_04", "tracks": [8, 10], "frame_from": 0, "frame_to": 19, "frames": 20, "peak_frame": 8, "peak_ratio": 0.976868, "min_ratio": 0.443176, "series": [{"frame": 0, "ratio": 0.58815}, {"frame": 1, "ratio": 0.598795}, {"frame": 2, "ratio": 0.695906}, {"frame": 3, "ratio": 0.723925}, {"frame": 4, "ratio": 0.734759}, {"frame": 5, "ratio": 0.820925}, {"frame": 6, "ratio": 0.873727}, {"frame": 7, "ratio": 0.932715}, {"frame": 8, "ratio": 0.976868}, {"frame": 9, "ratio": 0.94546}, {"frame": 10, "ratio": 0.902213}, {"frame": 11, "ratio": 0.857174}, {"frame": 12, "ratio": 0.794576}, {"frame": 13, "ratio": 0.730481}, {"frame": 14, "ratio": 0.676661}, {"frame": 15, "ratio": 0.620576}, {"frame": 16, "ratio": 0.575298}, {"frame": 17, "ratio": 0.553284}, {"frame": 18, "ratio": 0.489919}, {"frame": 19, "ratio": 0.443176}], "status": "candidate_not_visually_confirmed"}, {"sequence": "sequence_02", "tracks": [7, 9], "frame_from": 0, "frame_to": 14, "frames": 15, "peak_frame": 0, "peak_ratio": 0.713217, "min_ratio": 0.131083, "series": [{"frame": 0, "ratio": 0.713217}, {"frame": 1, "ratio": 0.64457}, {"frame": 2, "ratio": 0.61558}, {"frame": 3, "ratio": 0.579697}, {"frame": 4, "ratio": 0.539683}, {"frame": 5, "ratio": 0.506564}, {"frame": 6, "ratio": 0.462428}, {"frame": 7, "ratio": 0.399175}, {"frame": 8, "ratio": 0.366876}, {"frame": 9, "ratio": 0.331766}, {"frame": 10, "ratio": 0.293755}, {"frame": 11, "ratio": 0.270978}, {"frame": 12, "ratio": 0.225087}, {"frame": 13, "ratio": 0.171193}, {"frame": 14, "ratio": 0.131083}], "status": "candidate_not_visually_confirmed"}, {"sequence": "sequence_01", "tracks": [8, 10], "frame_from": 13, "frame_to": 19, "frames": 7, "peak_frame": 19, "peak_ratio": 0.540457, "min_ratio": 0.169424, "series": [{"frame": 13, "ratio": 0.169424}, {"frame": 14, "ratio": 0.226801}, {"frame": 15, "ratio": 0.276807}, {"frame": 16, "ratio": 0.34158}, {"frame": 17, "ratio": 0.400359}, {"frame": 18, "ratio": 0.476431}, {"frame": 19, "ratio": 0.540457}], "status": "candidate_not_visually_confirmed"}], "totals": {"frames": 80, "pair_frame_comparisons": 3680, "old_flags": 8, "old_overlap_flags": 0, "positive_overlap_pair_frames": 47, "qualified_pair_frames": 42, "persistent_pair_frames": 42, "candidate_segments": 3}}</script>
+    <script>
+        const D = JSON.parse(document.getElementById('data').textContent), Q = D.queue;
+        const pct = x => (x * 100).toFixed(1) + '%', el = id => document.getElementById(id);
+        el('metrics').innerHTML = [[D.totals.old_overlap_flags + ' → ' + Q.length, 'cờ chồng lấn cũ / đoạn ứng viên mới'], [D.totals.persistent_pair_frames + ' → ' + Q.length, 'cặp-frame / frame gợi ý'], [D.totals.frames, 'frame đầu vào đã phân tích']].map(x => `<div><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
+        el('summary').innerHTML = D.sequences.map(s => `<tr><td>${s.sequence}</td><td class="num">${s.old_flags}</td><td class="num">${s.old_overlap_flags}</td><td class="num">${s.persistent_pair_frames}</td><td class="num">${s.candidate_segments}</td></tr>`).join('');
+        el('params').textContent = `* Chồng lấn = diện tích giao / diện tích box nhỏ hơn, tối thiểu ${pct(D.parameters.min_overlap)} và ${D.parameters.min_frames} frame liên tiếp. Bảng đếm các frame thuộc đoạn đủ dài. Ngưỡng bonus riêng, không sửa thresholds.yaml.`;
+        D.sequences.forEach(s => { const o = document.createElement('option'); o.value = s.sequence; o.textContent = s.sequence; el('seq').appendChild(o) });
+        let chosen = null;
+        function drawQueue() {
+            const seq = el('seq').value, visible = Q.map((q, i) => ({ ...q, index: i })).filter(q => seq === 'all' || q.sequence === seq);
+            el('queue').innerHTML = visible.map(q => `<tr class="${chosen === q.index ? 'selected' : ''}"><td>${q.index + 1}</td><td>${q.sequence}</td><td>${q.tracks.join(' / ')}</td><td>${q.frame_from}-${q.frame_to}</td><td class="num">${pct(q.peak_ratio)}</td><td><button data-i="${q.index}">Frame ${q.peak_frame}</button></td></tr>`).join('') || '<tr><td colspan="6">Không có đoạn qua ngưỡng trong sequence này. Chưa thể kết luận sequence sạch.</td></tr>';
+            document.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => select(+b.dataset.i)));
+            return visible
+        }
+        function select(index) {
+            chosen = index; drawQueue(); const q = Q[index], w = 980, h = 230, p = 42, cw = (w - 2 * p) / q.series.length;
+            const bars = q.series.map((r, i) => { const bh = r.ratio * 150, x = p + i * cw; return `<rect x="${x + 3}" y="${185 - bh}" width="${Math.max(2, cw - 6)}" height="${bh}" fill="${r.frame === q.peak_frame ? '#087f76' : '#729daf'}"><title>Frame ${r.frame}: ${pct(r.ratio)}</title></rect><text x="${x + cw / 2}" y="208" text-anchor="middle" class="chart-label">${r.frame}</text>` }).join('');
+            el('detail').innerHTML = `<div class="tag">CẦN XÁC MINH</div><h3>${q.sequence} · tracks ${q.tracks.join(' / ')} · frame ${q.frame_from}-${q.frame_to}</h3><p><strong>Gợi ý mở frame ${q.peak_frame}</strong>: chồng lấn ${pct(q.peak_ratio)}. Còn ${q.frames - 1} frame cùng đoạn cần đối chiếu để xác minh đủ phạm vi.</p><svg role="img" aria-label="Tỷ lệ chồng lấn theo frame" viewBox="0 0 ${w} ${h}"><text x="0" y="40" class="chart-label">100%</text><text x="12" y="185" class="chart-label">0%</text><line x1="${p}" x2="${w - p}" y1="185" y2="185" stroke="#cedde3"/>${bars}<line x1="${p}" x2="${w - p}" y1="${185 - D.parameters.min_overlap * 150}" y2="${185 - D.parameters.min_overlap * 150}" stroke="#af581d" stroke-dasharray="5 4"/></svg><p class="small muted">Trục ngang: frame. Trục dọc: diện tích giao / box nhỏ hơn (0-100%). Nét đứt: ngưỡng ${pct(D.parameters.min_overlap)}. Chọn frame cực đại chỉ để bắt đầu kiểm tra, chưa thay thế việc xem đủ đoạn.</p>`
+        }
+        function filter() { const visible = drawQueue(); if (visible.length) select(visible[0].index); else { chosen = null; el('detail').textContent = 'Không có đoạn ứng viên để hiển thị.' } }
+        el('seq').addEventListener('change', filter); filter();
+    </script>
+</main>
+
+</html>
