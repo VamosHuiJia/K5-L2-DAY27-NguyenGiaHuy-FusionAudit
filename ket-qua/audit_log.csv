@@ -1,0 +1,6 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_03,0,1,cam05,P3,"moving_only cam05 f0-9: kiem tra xe do doi chung","Xe do track 1 nhich nhe giua cac frame nhung cuboid van khop than xe tren cam05"
+sequence_03,5,10,cam05,P3,"moving_only cam05 f0-9: kiem tra xe chay so voi xe do","Track 10 chay deu va om sat LiDAR nhung tren cam05 cuboid bi tut lai phia sau than xe (lech dong bo)"
+sequence_03,6,2,cam01,P3,"yaw_flip track 2 f6-9: xac nhan lat huong","Tu frame 5 sang frame 6 mui ten huong cua track 2 lat 180 do va giu nguyen huong lat tu frame 6 den 9"
+sequence_03,11,4,cam01,P3,"implied_speed track 4 f11-12 (84 m/s): kiem tra ID swap","Xac nhan track 4 va track 6 bi hoan doi ID giua frame 11 va 12"
+sequence_03,12,6,cam01,P3,"implied_speed track 6 f11-12 (84 m/s): xac nhan cap ID swap","Xac nhan track 6 bi hoan doi ID voi track 4 tai frame 11-12"
