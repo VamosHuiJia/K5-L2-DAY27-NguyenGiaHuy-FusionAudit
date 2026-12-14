@@ -17,3 +17,13 @@ Phân biệt đồng bộ và calibration:
 - **Lệch calibration (`sequence_01`, `cam03`, frame 8–19)**: xe đỗ track 2 lệch `16.2 px` (trung vị nhóm đỗ `18.7 px`), xe chạy track 7 lệch `21.7 px` (trung vị nhóm chạy `20.5 px`) → cả xe đỗ và xe chạy lệch gần như nhau (~19 px ≈ 1.1°).
 
 Nhánh thực hiện: A; không tính recall mở rộng của nhánh C.
+
+## Kết quả sequence kiểm tra (`sequence_05`, sau tag `lock-d27`)
+
+- **Lệnh & commit**: P2 chạy đúng 1 lần sau `lock-d27` (`0c9f86d`), commit `5d7aea0` (PR #4 `fa3220b`):
+  `python scripts/fusion_checks_l2.py --seq data/sequence_05 --thresholds ket-qua/thresholds.yaml --out ket-qua/flags_holdout.csv`
+- **Cờ hold-out (3/3 đúng)**:
+  - `calib_step` (`cam01`, f12–19, `0.75 deg`): **1/1** — xe đỗ `track 5` (`0.55 m/s`, trung vị `12.49 px` ở f12–19 vs `1.67 px` ở f0–11) và xe chạy `track 7` (`7.90 m/s`, trung vị `11.92 px` ở f12–19 vs `2.55 px` ở f0–11) lệch tương đương → lỗi calibration (`SNS`), `sync_signature=khong`.
+  - `implied_speed` (`track 3` `95 m/s` & `track 8` `91 m/s`, f14–15): **2/2** — xác nhận hai xe tráo ID cho nhau (`LBL`).
+- **`cam03` & `cam05` (`sequence_05`)**: 0 cờ (`cam03`: `static_med=2.29 px`, `moving_med=2.62 px`; `cam05`: `static_med=2.18 px`, `moving_med=2.09 px`); chưa mở ảnh CVAT (`chua_kiem`, đề xuất Hold kèm điều kiện kiểm mẫu).
+- **Tổng quỹ lượt mở ảnh đã dùng (T1–T4)**: **13 / 30** lượt (`seq01`: 2, `seq03`: 5, `seq04`: 2, `seq05`: 4).
