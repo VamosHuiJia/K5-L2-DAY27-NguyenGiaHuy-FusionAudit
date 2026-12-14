@@ -1,0 +1,5 @@
+﻿sequence,frames,pair_frame_comparisons,old_flags,old_overlap_flags,positive_overlap_pair_frames,qualified_pair_frames,persistent_pair_frames,candidate_segments,min_overlap_percent,min_frames
+sequence_01,20,900,2,0,9,7,7,1,10.0,3
+sequence_02,20,900,0,0,18,15,15,1,10.0,3
+sequence_03,20,900,4,0,0,0,0,0,10.0,3
+sequence_04,20,980,2,0,20,20,20,1,10.0,3
