@@ -12,3 +12,7 @@ sequence_05,12,5,cam01,P2,"calib_step cam01 f12-19 (0.75 deg): kiem tra xe do do
 sequence_05,12,7,cam01,P2,"calib_step cam01 f12-19 (0.75 deg): kiem tra xe chay so voi xe do","Xe chay track 7 (7.90 m/s) lech trung vi 11.92 px o f12-19 so voi 2.55 px o f0-11 tren cam01, lech tuong duong xe do -> calibration (SNS)"
 sequence_05,14,3,cam01,P2,"implied_speed track 3 f14-15 (95 m/s): kiem tra trao ID","Xac nhan track 3 va track 8 trao ID cho nhau giua frame 14 va 15 (loi LBL)"
 sequence_05,15,8,cam01,P2,"implied_speed track 8 f14-15 (91 m/s): xac nhan cap trao ID","Xac nhan track 8 trao ID voi track 3 giua frame 14 va 15 (loi LBL)"
+sequence_02,10,7,cam01,P2,"kiem tra mau sequence 02 (0 co) va chong lan track 7/9","Anh frame 10 khop hinh chieu; cuboid track 7 va 9 chong nhau 1-71% o frame 0-17 -> Hold"
+sequence_04,10,2,cam03,P4,"kiem tra Release sequence_04 cam03 (0 co)","Anh frame 10 cam03 khop: track 2 va track 8 mep ngoai lech toi da 2.5 px -> Release"
+sequence_05,10,5,cam03,P2,"kiem tra mau sequence_05 cam03 (0 co)","Anh frame 10 cam03 khop (static_med 2.29 px, moving_med 2.62 px); giu Hold cho sua ID track 3/8"
+sequence_05,10,5,cam05,P2,"kiem tra mau sequence_05 cam05 (0 co)","Anh frame 10 cam05 khop (static_med 2.18 px, moving_med 2.09 px); giu Hold cho sua ID track 3/8"
